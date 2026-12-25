@@ -29,12 +29,14 @@ const movieData = await fetch(
    getMovies();
   }, []) ;
   return (
-    <div className="w-full">
+    <div className="gap-4 flex-col">
       <ThemeProvider/>
-      <Moviehomepage/>
+      <Moviehomepage />
+      <div className="grid grid-cols-5 gap-4">
       {movies.map((movie) => {
         return <Moviecard movie={movie} />;
       })}
+    </div>
     </div>
   )
 
