@@ -6,8 +6,9 @@ import { Sofa01Icon } from "@hugeicons/core-free-icons"
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons"
 import { Calendar03Icon } from "@hugeicons/core-free-icons"
 import { screenings } from "@/types/screenings"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useParams } from "next/navigation"
+import { Genre } from "@/types/genretypes"
 export default function Home () {
      const params = useParams();
         const id = params.id;
@@ -20,6 +21,30 @@ export default function Home () {
                 screening.hall === selectedHall)
             );
         });
+        const [genre, setGenre] = useState<Genre[]>([]);
+
+        useEffect(() => {
+            const fetchGenres = async() => {
+                const response = await fetch(
+                 `https://api.themoviedb.org/3/genre/movie/list?language=en-US`, {
+                 headers: {
+                 accept: 'application/json',
+                 Authorization: 
+                 `Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJlMDg3NGI5MDkyNzBiMjZmZmJiMmE3YjdlODY4MzllNSIsIm5iZiI6MTc5Nzk5NTMxOC4yNjgsInN1YiI6IjZiMmIzYjM2NWYxZjljZmVmNDUyZmVkZSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.A3DFAi_J6Uj6VY3AigrQMDLeDQTt8b5fJeTHtjEoYdo`
+                }, 
+                    }
+                )
+                const data = await response.json();
+                setGenre(data.genres);
+            }
+            fetchGenres();
+        },[]);
+
+        const getGenresNames =(genrelds:
+            number[]) => {
+                return genrelds.map((id) => genrelds.find((genre) => genre.id === id)?.name
+            ).filter(Boolean);
+            };
 
     
     return (
@@ -78,9 +103,6 @@ export default function Home () {
                             <p className="text-muted-foreground">{screening.time}</p>
                         </div>
                     ))}
-                    {filteredScreenings.length === 0 && (
-                        <p className="text-muted-foreground">No screenings available.</p>
-                    )}
                 </div>
             </div>
                 </section>

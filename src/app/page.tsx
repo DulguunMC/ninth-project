@@ -34,7 +34,8 @@ const movieData = await fetch(
       <Moviehomepage />
       <div className="grid grid-cols-5 gap-4">
       {movies.map((movie) => {
-        return <Moviecard movie={movie} />;
+        return <Moviecard movie={movie}
+         />;
       })}
     </div>
     </div>
