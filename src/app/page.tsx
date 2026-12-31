@@ -4,9 +4,11 @@ import { ThemeProvider } from "./components/theme-provider"
 import Moviehomepage from "@/app/components/moviehomepage"
 import { Moviecard } from "@/app/components/MovieCard"
 import { Movie } from "@/types/movietypes"
+import { Genre } from "@/types/genretypes"
 
 export default function Home() {
-  const [movies, setMovies] = useState([]);
+  const [movies, setMovies] = useState<Movie[]>([]);
+  const [genres, setGenres] = useState<Genre[]>([]);
 
   useEffect(() => {
     const getMovies = async () => {
@@ -25,6 +27,11 @@ const movieData = await fetch(
  console.log("MOVIE DATA", movieData);
 
  setMovies(movieData.results)
+ const genreData = await fetch(
+  "https://api.themoviedb.org/3/genre/movie/list?language=en-US",
+  options
+ ).then(res => res.json());
+ setGenres(genreData.genres);
 };
    getMovies();
   }, []) ;
@@ -34,7 +41,10 @@ const movieData = await fetch(
       <Moviehomepage />
       <div className="grid grid-cols-5 gap-4">
       {movies.map((movie) => {
-        return <Moviecard movie={movie}
+        return <Moviecard 
+        key={movie.id}
+        movie={movie}
+        genres={genres}
          />;
       })}
     </div>

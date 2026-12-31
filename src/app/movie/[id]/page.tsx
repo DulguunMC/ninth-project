@@ -4,6 +4,7 @@ import { Movie } from "@/types/movietypes"
 import { useParams } from "next/navigation"
 import { screenings } from "@/types/screenings"
 import { Trailerdialog } from "@/app/components/Trailerdialog"
+import { Booking } from "./booking"
 
 
 export default function MovieDetails() {
@@ -72,7 +73,7 @@ setMovie(data)
         <div className="mt-5 flex flex-col gap-3">
             <div className="mt-10">
                 <h2 className="text-2xl font-bold mb-5">Select a Date</h2>
-                <div className="flex gap-3 flex-wrap">{["DEC 25", "DEC 26", "DEC 27", "DEC 28", "DEC 29"].map((date) => (
+                <div className="flex gap-3 flex-wrap">{["JAN 1", "JAN 2", "JAN 3", "JAN 4", "JAN 5"].map((date) => (
                     <button
                     key={date}
                     onClick={() => setSelectedDate(
@@ -95,6 +96,8 @@ setMovie(data)
                         <p className="text-muted-foreground">No screenings available.</p>
                     )}
                 </div>
+                <Booking/>
+
             </div>
         </div>
     </main>
